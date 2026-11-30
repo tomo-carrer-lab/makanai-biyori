@@ -125,6 +125,57 @@ const CATALOG = [
         "area": "東北、関東、北陸、東海、中国、九州",
         "evidenceLabel": "セブン‐イレブン公式商品情報",
         "checked": "2026-11-30"
+      },
+      "egg": {
+        "name": "７プレミアム味付き半熟ゆでたまご１個入",
+        "aisle": "チルド惣菜・1個",
+        "kind": "卵",
+        "source": "https://www.sej.co.jp/products/a/item/102041/",
+        "image": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/102041/0DE80BECC6C13FA3B0A92A336956B62E.jpg",
+        "local": "seven-102041.webp",
+        "area": "東北、関東、甲信越、北陸、東海、近畿、中国、四国、九州",
+        "evidenceLabel": "セブン‐イレブン公式商品情報",
+        "checked": "2026-11-30",
+        "brandName": "セブンプレミアム",
+        "brandLogo": {
+          "name": "セブンプレミアム",
+          "url": "https://www.sej.co.jp/library/common/products/branding/logo_premium.png",
+          "local": "seven-premium-logo.webp"
+        }
+      },
+      "fruit": {
+        "name": "７プレミアム フルーツミックス １８０ｇ",
+        "aisle": "加工食品売り場・1袋",
+        "kind": "果物",
+        "source": "https://www.sej.co.jp/products/a/item/380369/",
+        "image": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/380369/CB7C0FFD0CDA5D4FA85C3571A7E05B45.jpg",
+        "local": "seven-380369.webp",
+        "area": "全国",
+        "evidenceLabel": "セブン‐イレブン公式商品情報",
+        "checked": "2026-11-30",
+        "brandName": "セブンプレミアム",
+        "brandLogo": {
+          "name": "セブンプレミアム",
+          "url": "https://www.sej.co.jp/library/common/products/branding/logo_premium.png",
+          "local": "seven-premium-logo.webp"
+        }
+      },
+      "yogurt": {
+        "name": "７プレミアム のむヨーグルト アロエ １９０ｇ",
+        "aisle": "乳飲料売り場・1本",
+        "kind": "乳製品",
+        "source": "https://www.sej.co.jp/products/a/item/210466/",
+        "image": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/210466/E67A800CE51924CF5A4D2E3D4CDD807E.jpg",
+        "local": "seven-210466.webp",
+        "area": "全国",
+        "evidenceLabel": "セブン‐イレブン公式商品情報",
+        "checked": "2026-11-30",
+        "brandName": "セブンプレミアム",
+        "brandLogo": {
+          "name": "セブンプレミアム",
+          "url": "https://www.sej.co.jp/library/common/products/branding/logo_premium.png",
+          "local": "seven-premium-logo.webp"
+        }
       }
     },
     "meals": [
@@ -140,7 +191,12 @@ const CATALOG = [
         ],
         "prep": "heat",
         "desc": "直火で焼いた銀鮭に、ほうれん草の胡麻和えと白いごはんを合わせます。",
-        "how": "銀鮭とパックごはんをそれぞれ表示通りにレンジで温めます。胡麻和えは開けてそのまま。"
+        "how": "銀鮭とパックごはんをそれぞれ表示通りにレンジで温めます。胡麻和えは開けてそのまま。",
+        "additions": [
+          "egg",
+          "fruit",
+          "yogurt"
+        ]
       },
       {
         "id": "mackerel",
@@ -154,7 +210,12 @@ const CATALOG = [
         ],
         "prep": "heat",
         "desc": "甘辛い味噌煮に、だしとごまの風味がきいた青菜を添えます。",
-        "how": "さばの味噌煮とパックごはんをそれぞれ表示通りにレンジで温めます。胡麻和えはそのまま食べられます。"
+        "how": "さばの味噌煮とパックごはんをそれぞれ表示通りにレンジで温めます。胡麻和えはそのまま食べられます。",
+        "additions": [
+          "fruit",
+          "egg",
+          "yogurt"
+        ]
       },
       {
         "id": "soboro",
@@ -167,7 +228,13 @@ const CATALOG = [
         ],
         "prep": "heat",
         "desc": "鶏と玉子のそぼろをのせただし飯に、ほうれん草の胡麻和えを一皿。",
-        "how": "そぼろご飯はパッケージの表示に従って温め、胡麻和えを添えます。"
+        "how": "そぼろご飯はパッケージの表示に従って温め、胡麻和えを添えます。",
+        "additions": [
+          "egg",
+          "fruit",
+          "yogurt",
+          "shabu"
+        ]
       },
       {
         "id": "seven-roll",
@@ -180,7 +247,13 @@ const CATALOG = [
         ],
         "prep": "cold",
         "desc": "サラダチキンと半熟卵のロールパンに、ごまの香る青菜を合わせます。",
-        "how": "2品とも開けたらそのまま食べられます。"
+        "how": "2品とも開けたらそのまま食べられます。",
+        "additions": [
+          "egg",
+          "fruit",
+          "yogurt",
+          "chickenSalad"
+        ]
       },
       {
         "id": "seven-shabu",
@@ -193,7 +266,13 @@ const CATALOG = [
         ],
         "prep": "cold",
         "desc": "柚子ポン酢の豚しゃぶサラダに、炭火焼銀しゃけのおにぎりを組み合わせます。",
-        "how": "サラダに付属のポン酢をかけ、おにぎりは開けてそのまま食べられます。"
+        "how": "サラダに付属のポン酢をかけ、おにぎりは開けてそのまま食べられます。",
+        "additions": [
+          "greens",
+          "fruit",
+          "egg",
+          "yogurt"
+        ]
       },
       {
         "id": "seven-salad",
@@ -206,7 +285,13 @@ const CATALOG = [
         ],
         "prep": "cold",
         "desc": "蒸し鶏と玉子、根菜のサラダに、海苔を巻いた焼き鮭おにぎりを合わせます。",
-        "how": "サラダに付属のドレッシングをかけます。おにぎりも温めずに食べられます。"
+        "how": "サラダに付属のドレッシングをかけます。おにぎりも温めずに食べられます。",
+        "additions": [
+          "fruit",
+          "greens",
+          "egg",
+          "yogurt"
+        ]
       }
     ]
   },
@@ -315,6 +400,34 @@ const CATALOG = [
           "url": "https://www.family.co.jp/content/dam/family/goods_images/famimaru/logo_famimaru.svg",
           "local": "family-famimaru.svg"
         }
+      },
+      "banana": {
+        "name": "Premium Highlandバナナ（1本）",
+        "aisle": "果物売り場・1本",
+        "kind": "果物",
+        "source": "https://www.family.co.jp/goods/chilleddaily/2870205.html",
+        "image": "https://www.family.co.jp/content/dam/family/goods/2870205.jpg",
+        "local": "family-banana.webp",
+        "evidenceLabel": "ファミリーマート公式・関東",
+        "brandName": "ファミマル",
+        "brandLogo": {
+          "url": "https://www.family.co.jp/content/dam/family/goods_images/famimaru/logo_famimaru.svg",
+          "local": "family-famimaru.svg"
+        }
+      },
+      "yogurt": {
+        "name": "のむヨーグルトプレーン",
+        "aisle": "冷蔵飲料売り場・1本",
+        "kind": "乳製品",
+        "source": "https://www.family.co.jp/goods/drink/1730944.html",
+        "image": "https://www.family.co.jp/content/dam/family/goods/1730944.jpg",
+        "local": "family-yogurt.webp",
+        "evidenceLabel": "ファミリーマート公式・関東",
+        "brandName": "ファミマル",
+        "brandLogo": {
+          "url": "https://www.family.co.jp/content/dam/family/goods_images/famimaru/logo_famimaru.svg",
+          "local": "family-famimaru.svg"
+        }
       }
     },
     "meals": [
@@ -329,7 +442,13 @@ const CATALOG = [
           "salt"
         ],
         "prep": "cold",
-        "how": "サラダに付属のポン酢ドレッシングをかけ、おむすびを添えます。"
+        "how": "サラダに付属のポン酢ドレッシングをかけ、おむすびを添えます。",
+        "additions": [
+          "banana",
+          "yogurt",
+          "choregi",
+          "egg"
+        ]
       },
       {
         "id": "family-egg",
@@ -342,7 +461,13 @@ const CATALOG = [
           "egg"
         ],
         "prep": "cold",
-        "how": "サラダに付属のすりおろし野菜ドレッシングをかけ、紅しゃけのおむすびと一緒にどうぞ。"
+        "how": "サラダに付属のすりおろし野菜ドレッシングをかけ、紅しゃけのおむすびと一緒にどうぞ。",
+        "additions": [
+          "choregi",
+          "banana",
+          "yogurt",
+          "shabu"
+        ]
       },
       {
         "id": "family-musubi",
@@ -355,7 +480,13 @@ const CATALOG = [
           "choregi"
         ],
         "prep": "cold",
-        "how": "おむすびセットは開けてそのまま。サラダに付属のきざみ海苔とうま塩ドレッシングを合わせます。"
+        "how": "おむすびセットは開けてそのまま。サラダに付属のきざみ海苔とうま塩ドレッシングを合わせます。",
+        "additions": [
+          "yogurt",
+          "banana",
+          "egg",
+          "shabu"
+        ]
       },
       {
         "id": "salmon",
@@ -369,7 +500,12 @@ const CATALOG = [
           "choregi"
         ],
         "prep": "heat",
-        "how": "銀鮭だけをパッケージの表示通りにレンジで温めます。おむすびとサラダはそのまま食べられます。"
+        "how": "銀鮭だけをパッケージの表示通りにレンジで温めます。おむすびとサラダはそのまま食べられます。",
+        "additions": [
+          "banana",
+          "yogurt",
+          "egg"
+        ]
       }
     ]
   },
@@ -470,6 +606,24 @@ const CATALOG = [
         "image": "https://www.lawson.co.jp/recommend/original/detail/img/l819884.png",
         "local": "lawson-sake.webp",
         "evidenceLabel": "ローソン公式の商品情報"
+      },
+      "apple": {
+        "name": "皮むきりんご",
+        "aisle": "カットフルーツ・85g／袋",
+        "kind": "果物",
+        "source": "https://www.lawson.co.jp/recommend/original/detail/1470286_1996.html",
+        "image": "https://www.lawson.co.jp/recommend/original/detail/img/l730972_1.png",
+        "local": "lawson-peeled-apple.webp",
+        "evidenceLabel": "ローソン公式の商品情報"
+      },
+      "yogurt": {
+        "name": "のむヨーグルト　プレーン",
+        "aisle": "冷蔵飲料・240g／本",
+        "kind": "乳製品",
+        "source": "https://www.lawson.co.jp/recommend/original/detail/1532642_1996.html",
+        "image": "https://www.lawson.co.jp/recommend/original/detail/img/l817758_1.png",
+        "local": "lawson-drink-yogurt.webp",
+        "evidenceLabel": "ローソン公式の商品情報"
       }
     },
     "meals": [
@@ -485,7 +639,12 @@ const CATALOG = [
           "rice"
         ],
         "prep": "heat",
-        "how": "ごはんとおかずをそれぞれの包装表示に従って電子レンジで温めます。千切りキャベツは洗わずそのまま食べられます。"
+        "how": "ごはんとおかずをそれぞれの包装表示に従って電子レンジで温めます。千切りキャベツは洗わずそのまま食べられます。",
+        "additions": [
+          "apple",
+          "yogurt",
+          "aji"
+        ]
       },
       {
         "id": "mackerel",
@@ -499,7 +658,12 @@ const CATALOG = [
           "rice"
         ],
         "prep": "heat",
-        "how": "ごはんとおかずをそれぞれの包装表示に従って電子レンジで温めます。千切りキャベツは洗わずそのまま食べられます。"
+        "how": "ごはんとおかずをそれぞれの包装表示に従って電子レンジで温めます。千切りキャベツは洗わずそのまま食べられます。",
+        "additions": [
+          "apple",
+          "yogurt",
+          "nanban"
+        ]
       },
       {
         "id": "ginger-pork",
@@ -513,7 +677,12 @@ const CATALOG = [
           "rice"
         ],
         "prep": "heat",
-        "how": "ごはんとおかずをそれぞれの包装表示に従って電子レンジで温めます。千切りキャベツは洗わずそのまま食べられます。"
+        "how": "ごはんとおかずをそれぞれの包装表示に従って電子レンジで温めます。千切りキャベツは洗わずそのまま食べられます。",
+        "additions": [
+          "apple",
+          "yogurt",
+          "aji"
+        ]
       },
       {
         "id": "aji",
@@ -527,7 +696,12 @@ const CATALOG = [
           "rice"
         ],
         "prep": "heat",
-        "how": "ごはんを包装表示に従ってレンジで温めます。あじフライと洗わず食べられるキャベツを添えます。"
+        "how": "ごはんを包装表示に従ってレンジで温めます。あじフライと洗わず食べられるキャベツを添えます。",
+        "additions": [
+          "apple",
+          "yogurt",
+          "nanban"
+        ]
       },
       {
         "id": "lawson-nanban",
@@ -541,7 +715,12 @@ const CATALOG = [
           "cabbage"
         ],
         "prep": "cold",
-        "how": "チキン南蛮は冷たいままで。塩にぎりと、袋から出して食べられる千切りキャベツを一緒にどうぞ。"
+        "how": "チキン南蛮は冷たいままで。塩にぎりと、袋から出して食べられる千切りキャベツを一緒にどうぞ。",
+        "additions": [
+          "apple",
+          "yogurt",
+          "aji"
+        ]
       },
       {
         "id": "lawson-onigiri-aji",
@@ -555,7 +734,12 @@ const CATALOG = [
           "cabbage"
         ],
         "prep": "cold",
-        "how": "あじフライは店頭で調理済みです。おにぎりとキャベツを開ければそのまま食べられます。"
+        "how": "あじフライは店頭で調理済みです。おにぎりとキャベツを開ければそのまま食べられます。",
+        "additions": [
+          "yogurt",
+          "apple",
+          "nanban"
+        ]
       },
       {
         "id": "lawson-tuna-nanban",
@@ -569,7 +753,12 @@ const CATALOG = [
           "cabbage"
         ],
         "prep": "cold",
-        "how": "おにぎり、冷たいまま食べるチキン南蛮、キャベツを開けてそのままいただきます。"
+        "how": "おにぎり、冷たいまま食べるチキン南蛮、キャベツを開けてそのままいただきます。",
+        "additions": [
+          "apple",
+          "yogurt",
+          "aji"
+        ]
       }
     ]
   },
@@ -631,6 +820,81 @@ const CATALOG = [
         "image": "https://ok-corporation.jp/archives/001/202611/a0aea8d73d9f2f82.jpg",
         "local": "ok-futomaki.webp",
         "evidenceLabel": "オーケー関東版 11/30〜12/6号"
+      },
+      "eggpack": {
+        "name": "ランチパック たまご",
+        "aisle": "パン売り場・1袋（2個入）",
+        "kind": "主食＋主菜",
+        "source": "https://ok-corporation.jp/media-download/1591/1ae29786a5339727/PDF/",
+        "image": "https://www.lunch-pack.jp/assets/images/item/large_1.jpg",
+        "local": "ok-eggpack.webp",
+        "evidenceLabel": "オーケー公式商品情報紙 3/2号",
+        "brandName": "ランチパック",
+        "brandLogo": {
+          "url": "https://www.lunch-pack.jp/assets/images/common/logo_lunch-pack.svg",
+          "local": "ok-lunchpack.svg"
+        },
+        "manufacturerSource": "https://www.lunch-pack.jp/lineup-gallery/detail.php?product_id=1",
+        "storeListing": "https://www.ubereats.com/es-en/store/%E3%82%AA%E3%83%BC%E3%82%B1%E3%83%BC-%E9%8A%80%E5%BA%A7%E5%BA%97/SmJYvEl8Xo-ceEUXmGBWEA?diningMode=DELIVERY"
+      },
+      "prune": {
+        "name": "プルーンFe 1日分の鉄分 のむヨーグルト",
+        "aisle": "乳製品売り場・1本（190g）",
+        "kind": "乳製品",
+        "source": "https://ok-corporation.jp/media-download/1774/1f4e55c073f8bded/PDF/",
+        "image": "https://www.meg-snow.com/products/img-p/3398_main.png?658",
+        "local": "ok-prune.webp",
+        "evidenceLabel": "オーケー関東版 11/30〜12/6号",
+        "brandName": "雪印メグミルク",
+        "brandLogo": {
+          "url": "https://www.meg-snow.com/assets/images/common/logo_slogan.svg",
+          "local": "ok-snow.svg"
+        },
+        "manufacturerSource": "https://www.meg-snow.com/products/detail.php?p=prune_fe"
+      },
+      "ham": {
+        "name": "御殿場高原ももハム切り落とし",
+        "aisle": "ハム売り場・1袋（120g）のうち数枚",
+        "kind": "主菜",
+        "source": "https://ok-corporation.jp/media-download/1774/1f4e55c073f8bded/PDF/",
+        "image": "https://www.yonekyu.co.jp/Portals/0/images/product/40351_%E5%BE%A1%E6%AE%BF%E5%A0%B4%E9%AB%98%E5%8E%9F%E3%82%82%E3%82%82%E3%83%8F%E3%83%A0120g.jpg",
+        "local": "ok-ham.webp",
+        "evidenceLabel": "オーケー関東版 11/30〜12/6号",
+        "brandName": "米久",
+        "brandLogo": {
+          "url": "https://www.yonekyu.co.jp/Portals/0/logo_yonekyu.png",
+          "local": "ok-yonekyu.png"
+        },
+        "manufacturerSource": "https://www.yonekyu.co.jp/product/detail.html?pdid=21"
+      },
+      "daikon": {
+        "name": "あとひきだいこん",
+        "aisle": "漬物売り場・1袋（180g）のうち小皿1杯",
+        "kind": "副菜",
+        "source": "https://ok-corporation.jp/media-download/1774/1f4e55c073f8bded/PDF/",
+        "image": "https://www.akimoto.co.jp/images/product/asazuke/826.png",
+        "local": "ok-daikon.webp",
+        "evidenceLabel": "オーケー関東版 11/30〜12/6号",
+        "brandName": "秋本食品",
+        "brandLogo": {
+          "url": "https://www.akimoto.co.jp/favicon.ico",
+          "local": "ok-akimoto.webp"
+        },
+        "manufacturerSource": "https://www.akimoto.co.jp/product/atohikidaikon/"
+      },
+      "wase": {
+        "name": "早生みかん",
+        "aisle": "青果売り場・1個",
+        "kind": "果物",
+        "source": "https://ok-corporation.jp/media-download/1774/1f4e55c073f8bded/PDF/",
+        "image": "https://ok-corporation.jp/archives/001/202611/a0aea8d73d9f2f82.jpg",
+        "local": "ok-wase.webp",
+        "evidenceLabel": "オーケー関東版 11/30〜12/6号",
+        "brandName": "オーケー",
+        "brandLogo": {
+          "url": "https://ok-corporation.jp/themes/base/images/logo.svg",
+          "local": "ok-logo.svg"
+        }
       }
     },
     "meals": [
@@ -645,7 +909,13 @@ const CATALOG = [
           "salad"
         ],
         "prep": "cold",
-        "how": "寿司のふたとサラダの袋を開けるだけ。サラダは洗わずそのまま食べられます。"
+        "how": "寿司のふたとサラダの袋を開けるだけ。サラダは洗わずそのまま食べられます。",
+        "additions": [
+          "wase",
+          "daikon",
+          "prune",
+          "ham"
+        ]
       },
       {
         "id": "ok-jambalaya",
@@ -658,7 +928,13 @@ const CATALOG = [
           "salad"
         ],
         "prep": "heat",
-        "how": "弁当はパッケージの表示に従って温めます。サラダは袋を開けてそのまま添えます。"
+        "how": "弁当はパッケージの表示に従って温めます。サラダは袋を開けてそのまま添えます。",
+        "additions": [
+          "prune",
+          "wase",
+          "ham",
+          "daikon"
+        ]
       },
       {
         "id": "ok-katsu",
@@ -671,7 +947,13 @@ const CATALOG = [
           "salad"
         ],
         "prep": "heat",
-        "how": "弁当を温める際はパッケージの表示に従ってください。サラダは冷たいまま食べられます。"
+        "how": "弁当を温める際はパッケージの表示に従ってください。サラダは冷たいまま食べられます。",
+        "additions": [
+          "wase",
+          "daikon",
+          "prune",
+          "ham"
+        ]
       },
       {
         "id": "ok-futomaki",
@@ -684,7 +966,32 @@ const CATALOG = [
           "salad"
         ],
         "prep": "cold",
-        "how": "太巻は食べやすい大きさに切ってあります。サラダは洗わず、袋を開けて一緒にどうぞ。"
+        "how": "太巻は食べやすい大きさに切ってあります。サラダは洗わず、袋を開けて一緒にどうぞ。",
+        "additions": [
+          "daikon",
+          "wase",
+          "prune",
+          "ham"
+        ]
+      },
+      {
+        "id": "ok-eggpack",
+        "title": "たまごサンドとサラダ、早生みかん",
+        "desc": "ふんわりしたたまごサンドに、キャベツとレタスのサラダ、皮を手でむける早生みかんを合わせます。",
+        "group": "卵",
+        "hero": "product",
+        "items": [
+          "eggpack",
+          "salad",
+          "wase"
+        ],
+        "prep": "cold",
+        "how": "サンドと袋サラダを開けます。サラダは洗わず食べられます。みかんは皮をむいてどうぞ。",
+        "additions": [
+          "ham",
+          "prune",
+          "daikon"
+        ]
       }
     ]
   },
@@ -785,6 +1092,54 @@ const CATALOG = [
           "url": "https://www.takanofoods.co.jp/assets/img/logo-1.png",
           "local": "mybasket-tofu-logo.webp"
         }
+      },
+      "hakuto": {
+        "name": "凍ったままでおいしい 白桃",
+        "aisle": "冷凍フルーツ売り場・100g",
+        "kind": "果物",
+        "source": "https://www.topvalu.net/items/detail/4549414685558/",
+        "image": "https://storage.topvalu.net/assets/contents/images/product/290771/4549414685558_PC_L.jpg",
+        "local": "mybasket-hakuto.webp",
+        "evidenceLabel": "トップバリュ ベストプライス公式",
+        "stockSource": "https://www.ubereats.com/jp/store/%E3%81%BE%E3%81%84%E3%81%AF%E3%81%99%E3%81%91%E3%81%A3%E3%81%A8%E6%BA%9D%E3%81%AE%E5%8F%A3%E5%8D%97%E5%BA%97/cpL7Q0ThUryRrmYcPOQtsw",
+        "stockLabel": "まいばすけっと溝の口南店・Uber Eats掲載",
+        "brandName": "トップバリュ ベストプライス",
+        "brandLogo": {
+          "url": "https://www.topvalu.net/img/common/brand/logo_topvalu-bestprice.gif",
+          "local": "mybasket-egg-logo.webp"
+        }
+      },
+      "jersey": {
+        "name": "ジャージー牛乳プリン",
+        "aisle": "冷蔵デザート売り場・115g",
+        "kind": "デザート",
+        "source": "https://www.ohayo-milk.co.jp/dessert/14050.html",
+        "image": "https://www.ohayo-milk.co.jp/dessert/14050_01.png",
+        "local": "mybasket-jersey.webp",
+        "evidenceLabel": "オハヨー乳業公式",
+        "stockSource": "https://www.ubereats.com/jp/store/%E3%81%BE%E3%81%84%E3%81%AF%E3%81%99%E3%81%91%E3%81%A3%E3%81%A8%E6%BA%9D%E3%81%AE%E5%8F%A3%E5%8D%97%E5%BA%97/cpL7Q0ThUryRrmYcPOQtsw",
+        "stockLabel": "まいばすけっと溝の口南店・Uber Eats掲載",
+        "brandName": "オハヨー乳業",
+        "brandLogo": {
+          "url": "https://www.ohayo-milk.co.jp/assets/img/common/logo.svg",
+          "local": "mybasket-ohayo-logo.svg"
+        }
+      },
+      "tomato": {
+        "name": "カゴメトマトジュース 食塩無添加 200ml",
+        "aisle": "飲料売り場・200ml",
+        "kind": "飲み物",
+        "source": "https://www.kagome.co.jp/products/drink/A2404/",
+        "image": "https://www.kagome.co.jp/library/products/drink/img/4170_b1.jpg",
+        "local": "mybasket-tomato.webp",
+        "evidenceLabel": "カゴメ公式",
+        "stockSource": "https://www.ubereats.com/jp/store/%E3%81%BE%E3%81%84%E3%81%AF%E3%81%99%E3%81%91%E3%81%A3%E3%81%A8%E6%BA%9D%E3%81%AE%E5%8F%A3%E5%8D%97%E5%BA%97/cpL7Q0ThUryRrmYcPOQtsw",
+        "stockLabel": "まいばすけっと溝の口南店・Uber Eats掲載",
+        "brandName": "カゴメ",
+        "brandLogo": {
+          "url": "https://www.kagome.co.jp/library/common/img/header/header_logo_01.png",
+          "local": "mybasket-kagome-logo.png"
+        }
       }
     },
     "meals": [
@@ -800,7 +1155,12 @@ const CATALOG = [
           "leaf"
         ],
         "prep": "cold",
-        "how": "おにぎりのフィルムを外し、切れている厚焼き玉子とリーフミックスを添えます。"
+        "how": "おにぎりのフィルムを外し、切れている厚焼き玉子とリーフミックスを添えます。",
+        "additions": [
+          "hakuto",
+          "tofu",
+          "tomato"
+        ]
       },
       {
         "id": "mybasket-tuna-tofu",
@@ -814,7 +1174,12 @@ const CATALOG = [
           "leaf"
         ],
         "prep": "cold",
-        "how": "おにぎりとサラダを開け、絹美人は3個入りのうち1個をそのまま冷ややっこにします。"
+        "how": "おにぎりとサラダを開け、絹美人は3個入りのうち1個をそのまま冷ややっこにします。",
+        "additions": [
+          "jersey",
+          "egg",
+          "tomato"
+        ]
       },
       {
         "id": "mybasket-plum-egg",
@@ -828,7 +1193,12 @@ const CATALOG = [
           "leaf"
         ],
         "prep": "cold",
-        "how": "おにぎりのフィルムを外し、切れている厚焼き玉子とリーフミックスを開けて食べられます。"
+        "how": "おにぎりのフィルムを外し、切れている厚焼き玉子とリーフミックスを開けて食べられます。",
+        "additions": [
+          "tomato",
+          "tofu",
+          "hakuto"
+        ]
       }
     ]
   }

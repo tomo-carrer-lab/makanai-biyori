@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf8f2"><meta name="description" content="いつもの5店でそろう、今日の一食。性別と年齢を入れると日替わりの献立と買い物メモが届きます。">
 <title>まかない日和｜今日の献立</title>
-<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=2">
-<script defer src="./meals.js?v=2"></script><script defer src="./app.js?v=2"></script><script defer src="./community.js?v=2"></script>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=3">
+<script defer src="./meals.js?v=3"></script><script defer src="./plans.js?v=3"></script><script defer src="./app.js?v=3"></script><script defer src="./community.js?v=3"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -24,18 +24,20 @@
 <div id="today">
 <section class="feature" aria-labelledby="hero-title"><div class="intro"><div class="date"><svg aria-hidden="true"><use href="#sun"/></svg><time id="today-date"></time></div>
 <div id="start"><h1 id="hero-title">今日のごはん、<br><em>おまかせで。</em></h1>
-<p class="lead">いつもの5店から、料理いらずの一食を。<br>性別と年齢を教えてください。</p>
+<p class="lead">いつもの5店から、料理いらずの献立を3つ。<br>性別と年齢を教えてください。</p>
 <form id="profile"><div class="fields"><label>性別<span class="select-wrap"><select id="sex" required><option value="" disabled selected>選択してください</option><option value="f">女性</option><option value="m">男性</option><option value="x">回答しない・その他</option></select></span></label><label>年齢<span class="age-wrap"><input id="age" required type="number" min="18" max="120" step="1" inputmode="numeric" placeholder="例：30"><span>歳</span></span></label></div>
-<button type="submit" class="primary"><svg aria-hidden="true"><use href="#bowl"/></svg>今日の献立を決める</button>
+<button type="submit" class="primary"><svg aria-hidden="true"><use href="#bowl"/></svg>3つの献立を見る</button>
 <p class="micro">18歳以上向け · 入力内容はこのブラウザに保存します。</p></form></div>
-<div id="result" hidden><div class="result-kicker" id="result-store"></div><h1 id="dish-title" tabindex="-1"></h1>
-<p id="dish-desc" class="lead"></p><p id="profile-line" class="portion"></p>
-<div class="actions"><button id="reroll" class="primary"><svg aria-hidden="true"><use href="#swap"/></svg>別の献立にする</button><button id="save-meal" class="secondary" aria-pressed="false"><svg aria-hidden="true"><use href="#bookmark"/></svg><span>お気に入り</span></button></div>
-<button id="edit-profile" class="text-button"><svg aria-hidden="true"><use href="#edit"/></svg>プロフィールを変更</button></div>
 </div><figure class="food-photo"><div id="pack-brand" hidden><img id="pack-logo" alt=""></div><img id="hero-photo" src="./seven-054157.webp" alt="セブン‐イレブンのチキンロール" fetchpriority="high"><figcaption><span class="photo-tag" id="photo-tag">献立の一例</span><strong id="photo-title">チキンロール</strong><span id="photo-note">掲載商品画像</span></figcaption></figure></section>
+<section id="choices-heading" class="choices-heading" hidden><div><p class="overline" id="result-date"></p><h1 id="choices-title" tabindex="-1">今日の献立候補</h1><p>気になる献立を選ぶと、買い物メモが切り替わります。</p></div><button id="edit-profile" class="text-button"><svg aria-hidden="true"><use href="#edit"/></svg>プロフィールを変更</button></section>
 <section class="shop-section" aria-labelledby="shops-heading"><div class="section-label"><span class="section-icon"><svg aria-hidden="true"><use href="#store"/></svg></span><div><h2 id="shops-heading">買いに行くお店</h2><p>決まっていれば、お店を選べます。</p></div></div><div id="shops" class="chips" role="group" aria-label="お店で絞り込む"></div></section>
 <div class="prep-setting"><label><input type="checkbox" id="include-heat">レンジで温めるだけの献立も含める</label><span id="pool-note"></span></div>
-<section id="shopping" class="shopping" hidden aria-labelledby="shopping-title"><div class="shopping-head"><div><p id="list-store" class="overline"></p><h2 id="shopping-title">買い物メモ</h2></div><span id="checked-count"></span></div><ul id="items"></ul>
+<section id="plan-section" aria-label="献立候補" hidden><div id="plan-cards" role="group" aria-label="献立を選ぶ"></div><div class="switch-line"><button id="reroll" class="text-button"><svg aria-hidden="true"><use href="#swap"/></svg>別の3候補を見る</button></div></section>
+<section id="shopping" class="shopping" hidden aria-labelledby="dish-title">
+<div class="memo-head"><div><p id="list-store" class="overline"></p><h2 id="dish-title" tabindex="-1"></h2></div><button id="save-meal" class="secondary" aria-pressed="false"><svg aria-hidden="true"><use href="#bookmark"/></svg><span>お気に入り</span></button></div>
+<p id="dish-desc" class="lead"></p><p id="profile-line" class="portion"></p>
+<div class="shopping-head"><h3 id="shopping-title">買い物メモ</h3><span id="checked-count"></span></div><ul id="items"></ul>
+<div class="add-item-bar"><div class="add-controls"><button id="add-item" class="primary" type="button">＋ 1品追加</button><button id="undo-item" class="text-button" type="button" hidden>追加した1品を戻す</button></div><span id="size-note"></span></div>
 <p id="how-to" class="how"></p><div class="reference-row">掲載確認日 2026年11月30日 · 品ぞろえと在庫は店舗・時期により変わります。</div>
 <section class="report-box" aria-labelledby="report-title"><div><h3 id="report-title">このセットを記録する</h3><p id="share-disclosure"></p></div><div class="report-actions"><button type="button" id="report-bought" class="secondary">このセットを買った</button><button type="button" id="report-ate" class="secondary">このセットを食べた</button></div><p role="status" id="report-status"></p></section>
 <details class="amount-details"><summary>盛り付け量の目安について</summary><p id="amount-note"></p><a href="https://www.mhlw.go.jp/content/12002000/001662701.pdf" target="_blank" rel="noopener">厚生労働省「日本人の食事摂取基準（2025年版）」参考表2</a></details>

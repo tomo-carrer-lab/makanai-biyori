@@ -21,7 +21,7 @@
   }
   function receiptFor(meal,kind){return receipts.find(r=>r.day===dayKey() && r.meal===meal && r.kind===kind);}
   function refreshReports(){
-    const meal=state.choice?.id;
+    const meal=selectedSet()?.reportId;
     if(reportContext!==meal){$("report-status").textContent="";reportContext=meal;}
     for(const [kind,name] of Object.entries(eventNames)){
       const button=$("report-"+kind),posted=!!receiptFor(meal,kind);
@@ -33,7 +33,7 @@
   refreshReports();
   async function record(kind){
     if(pending || !state.profile || !state.choice)return;
-    const meal=state.choice.id,old=receiptFor(meal,kind);
+    const meal=selectedSet().reportId,old=receiptFor(meal,kind);
     const payload=old?{meal,kind,day:old.day}:{meal,kind,band:ageBand(state.profile.age),sex:state.profile.sex};
     pending=true;refreshReports();$("report-status").textContent="送信中…";
     try{
@@ -48,11 +48,11 @@
       receipts=receipts.filter(r=>r.day===dayKey() && !(r.meal===meal && r.kind===kind));
       if(result.saved)receipts.push({day:result.day,meal,kind});
       try{localStorage.setItem(receiptKey,JSON.stringify(receipts));}catch{}
-      if(state.choice?.id===meal)$("report-status").textContent=result.saved?"「"+eventNames[kind]+"」の記録を受け付けました。今日中は取り消せます。":"この記録を取り消しました。";
+      if(selectedSet()?.reportId===meal)$("report-status").textContent=result.saved?"「"+eventNames[kind]+"」の記録を受け付けました。今日中は取り消せます。":"この記録を取り消しました。";
       stats=null;
       if(section==="community")loadStats();
     }catch(error){
-      if(state.choice?.id===meal)$("report-status").textContent=error.message.startsWith("この種類")?error.message:"記録を確認できません。ブラウザの保存設定と接続を確認して、もう一度お試しください。";
+      if(selectedSet()?.reportId===meal)$("report-status").textContent=error.message.startsWith("この種類")?error.message:"記録を確認できません。ブラウザの保存設定と接続を確認して、もう一度お試しください。";
     }finally{pending=false;refreshReports();}
   }
   for(const kind of Object.keys(eventNames))$("report-"+kind).onclick=()=>record(kind);
@@ -68,12 +68,12 @@
     btn.onclick=()=>{event=btn.dataset.event;renderStats();};
   }
   function groupLine(row,withGroup){
-    const meal=byId.get(row.meal),products=meal.products,li=node("li","rank-row");
+    const meal=reportSets.get(row.meal),products=meal.products,li=node("li","rank-row");
     const picture=photo(products[0].local,"","rank-image");
     const text=node("div","rank-text");
     const context=[SHOPS[meal.shop]];
     if(withGroup)context.push(row.band,sexLabels[row.sex]);
-    text.append(node("small","",context.join(" · ")),node("strong","",meal.title),node("span","",products.map(p=>p.name).join(" ＋ ")));
+    text.append(node("small","",context.join(" · ")),node("strong","",meal.title+"（"+meal.size+"品）"),node("span","",products.map(p=>p.name).join(" ＋ ")));
     const count=node("strong","rank-count",row.n+"件");
     li.append(picture,text,count);return li;
   }
@@ -87,7 +87,7 @@
     $("ranking-title").textContent=event==="bought"?"よく買われたセット":"よく食べられたセット";
     $("ranking").replaceChildren();$("cohorts").replaceChildren();
     if(!stats)return;
-    const match=row=>byId.has(row.meal) && row.kind===event && (!shop||byId.get(row.meal).shop===shop);
+    const match=row=>reportSets.has(row.meal) && row.kind===event && (!shop||reportSets.get(row.meal).shop===shop);
     const cohorts=stats.cohorts.filter(r=>match(r)&&(!band||r.band===band)&&(!sex||r.sex===sex));
     // A filtered ranking is built only from cohort buckets already eligible for publication.
     let ranking=stats.overall.filter(match);
