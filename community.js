@@ -63,7 +63,9 @@
   }
   fillSelect("community-age","すべての年代",bands.map(x=>[x,x]));
   fillSelect("community-sex","すべての性別",Object.entries(sexLabels));
-  fillSelect("community-shop","すべてのお店",Object.entries(SHOPS).filter(([s])=>s!=="any"));
+  let selectedShop="any";
+  buildShopChoices($("community-shop"),"すべてのお店",id=>{selectedShop=id;renderStats();});
+  markShopChoice($("community-shop"),selectedShop);
   for(const btn of document.querySelectorAll("[data-event]")){
     btn.onclick=()=>{event=btn.dataset.event;renderStats();};
   }
@@ -81,13 +83,14 @@
     const ul=node("ul","rank-list");for(const row of rows)ul.append(groupLine(row,withGroup));return ul;
   }
   function renderStats(){
-    const band=$("community-age").value,sex=$("community-sex").value,shop=$("community-shop").value;
+    const band=$("community-age").value,sex=$("community-sex").value;
+    markShopChoice($("community-shop"),selectedShop);
     const byGroup=!!(band||sex);
     for(const btn of document.querySelectorAll("[data-event]"))btn.setAttribute("aria-pressed",String(btn.dataset.event===event));
     $("ranking-title").textContent=event==="bought"?"よく買われたセット":"よく食べられたセット";
     $("ranking").replaceChildren();$("cohorts").replaceChildren();
     if(!stats)return;
-    const match=row=>reportSets.has(row.meal) && row.kind===event && (!shop||reportSets.get(row.meal).shop===shop);
+    const match=row=>reportSets.has(row.meal) && row.kind===event && (selectedShop==="any"||reportSets.get(row.meal).shop===selectedShop);
     const cohorts=stats.cohorts.filter(r=>match(r)&&(!band||r.band===band)&&(!sex||r.sex===sex));
     // A filtered ranking is built only from cohort buckets already eligible for publication.
     let ranking=stats.overall.filter(match);

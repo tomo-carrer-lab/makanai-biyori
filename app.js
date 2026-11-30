@@ -96,9 +96,25 @@ function updateShop(shop){
   if(shop===state.shop)return;
   state.shop=shop;state.seen=[];
   if(state.profile)suggest(state,state.choice);
-  persist();render();nudge(shop==="any"?"5店から提案します。":SHOPS[shop]+"の候補に切り替えました。");
+  persist();render();
+  if(state.profile && !editing)$("choices-title").focus();
+  nudge(shop==="any"?"5店から提案します。":SHOPS[shop]+"の候補に切り替えました。");
 }
-for(const [id,name] of Object.entries(SHOPS)){const b=node("button","chip",name);b.type="button";b.dataset.shop=id;b.onclick=()=>updateShop(id);$("shops").append(b);}
+function buildShopChoices(root,allLabel,onSelect) {
+  for(const [id,name] of Object.entries(SHOPS)){
+    const button=node("button","chip shop-choice");
+    button.type="button";button.dataset.shop=id;
+    const shop=shopsById.get(id);
+    if(shop)button.append(photo(shop.brandLogo.local,"","shop-choice-logo"));
+    button.append(node("span","",id==="any"?allLabel:name));
+    button.onclick=()=>onSelect(id);
+    root.append(button);
+  }
+}
+function markShopChoice(root,id) {
+  for(const button of root.children)button.setAttribute("aria-pressed",String(button.dataset.shop===id));
+}
+buildShopChoices($("shops"),SHOPS.any,updateShop);
 function brandFor(product,shop){
  const store=shopsById.get(shop);
  return { file:(product.brandLogo || store.brandLogo).local, name:product.brandName || store.brandName };
@@ -109,10 +125,31 @@ function photo(file,alt,cls){
 function sourceLink(title,url){
  const a=node("a","source-link",title);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;
 }
+function showSetPhotos(container,set) {
+  container.replaceChildren();
+  for(const product of set.products)container.append(photo(product.local,product.name,"set-photo"));
+}
+function showPreview() {
+  const input={age:$("age").valueAsNumber,sex:$("sex").value};
+  const choices=pool(state.shop,state.includeHeat);
+  let meal=choices.find(m=>m.id===state.choice) || choices[0];
+  if(validProfile(input)){
+    const same=state.profile?.sex===input.sex && state.profile.age===input.age;
+    const preview={...state,profile:input,seen:[]};
+    suggest(preview,same?state.choice:null);
+    meal=byId.get(preview.choice);
+  }
+  const set=selectedSet(meal.id), shop=shopsById.get(meal.shop);
+  const visuals=$("preview-images");visuals.dataset.meal=meal.id;
+  showSetPhotos(visuals,set);
+  $("pack-logo").src="./"+shop.brandLogo.local;$("pack-logo").alt=shop.brandName+"のロゴ";
+  $("photo-title").textContent=meal.title;$("photo-tag").textContent=SHOPS[meal.shop]+"のセット · "+set.size+"品";
+}
+$("profile").oninput=showPreview;
 function renderCards(){
   const root=$("plan-cards");
   root.replaceChildren();
-  for(const id of state.plans){
+  for(const id of [state.choice,...state.plans.filter(other=>other!==state.choice)]){
     const set=selectedSet(id), active=state.choice===id;
     const b=node("button","plan-card");
     b.type="button";b.dataset.plan=id;
@@ -120,11 +157,12 @@ function renderCards(){
     b.setAttribute("aria-label",SHOPS[set.shop]+"の献立「"+set.title+"」、"+set.size+"品");
     const head=node("span","plan-meta");
     head.append(node("span","",SHOPS[set.shop]),node("span","plan-active",active?"✓ 選択中":"選ぶ"));
-    b.append(head,node("strong","plan-title",set.title));
+    const pictures=node("span","set-photos");showSetPhotos(pictures,set);
+    b.append(pictures,head,node("strong","plan-title",set.title));
     const items=node("span","plan-products");
     for(const product of set.products.slice(0,MIN_ITEMS)){
       const row=node("span","plan-row"),br=brandFor(product,set.shop);
-      row.append(node("span","",product.name),photo(product.local,"","plan-thumb"),photo(br.file,br.name+"のロゴ","plan-logo"));
+      row.append(node("span","",product.name),photo(br.file,br.name+"のロゴ","plan-logo"));
       items.append(row);
     }
     const foot=node("span","plan-foot",(set.prep==="cold"?"温め不要":"レンジのみ")+" · "+set.size+"品"+(set.size>MIN_ITEMS?"（追加"+(set.size-MIN_ITEMS)+"品）":""));
@@ -132,7 +170,7 @@ function renderCards(){
     b.onclick=()=>{
       if(state.choice===id)return;
       state.choice=id;persist();render();
-      root.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+      root.querySelector('[aria-pressed="true"]').focus();
       nudge(set.title+"の買い物メモに切り替えました。");
     };
     root.append(b);
@@ -217,7 +255,7 @@ function render(){
   $("today-date").textContent=date;$("today-date").dateTime=dayKey();$("result-date").textContent=date;
   document.querySelector(".feature").hidden=current;
   for(const id of ["choices-heading","plan-section","shopping"])$(id).hidden=!current;
-  for(const b of $("shops").children)b.setAttribute("aria-pressed",String(b.dataset.shop===state.shop));
+  markShopChoice($("shops"),state.shop);
   $("include-heat").checked=state.includeHeat;
   const choices=pool(state.shop,state.includeHeat);
   $("pool-note").textContent=(state.includeHeat?"調理不要":"温め不要")+" · 全"+choices.length+"献立";
@@ -225,11 +263,7 @@ function render(){
     $("reroll").hidden=choices.length<=PLAN_COUNT;
     renderCards();renderShopping(selectedSet());
   }else{
-    const m=choices[0],p=shopsById.get(m.shop).products[m.items[0]],brand=brandFor(p,m.shop);
-    document.querySelector(".food-photo").classList.add("official-product");
-    $("hero-photo").src="./"+p.local;$("hero-photo").alt=p.name+"の商品画像";
-    $("pack-brand").hidden=false;$("pack-logo").src="./"+brand.file;$("pack-logo").alt=brand.name+"のロゴ";
-    $("photo-title").textContent=p.name;$("photo-tag").textContent="献立の一例 · "+SHOPS[m.shop];
+    showPreview();
   }
   if(section==="saved")renderFavorites();
 }
@@ -265,7 +299,8 @@ $("profile").onsubmit=e=>{
   if(!validProfile(p))return;
   const changed=!state.profile || p.sex!==state.profile.sex || p.age!==state.profile.age;
   state.profile=p;editing=false;
-  if(changed || !state.choice){state.seen=[];suggest(state);}
+  const featured=$("preview-images").dataset.meal;
+  if(changed || state.choice!==featured){state.seen=[];suggest(state,featured);}
   persist();render();$("choices-title").focus();nudge("今日の献立候補を3つ表示しました。");
 };
 $("edit-profile").onclick=()=>{editing=true;$("sex").value=state.profile.sex;$("age").value=state.profile.age;render();$("sex").focus();};

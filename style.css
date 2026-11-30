@@ -92,3 +92,31 @@
 .extra-preview{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;margin-top:14px;padding:12px 14px;background:#eef0e5;border-radius:8px}
 .extra-preview span,.extra-preview strong{display:block}.extra-preview span{font-size:.82rem;color:var(--muted)}.extra-preview strong{font-size:1rem;overflow-wrap:anywhere}
 .extra-preview .text-button{min-height:40px;color:#344f36}
+
+/* Show each set's products together, in shopping-list order. */
+.choices-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
+.set-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:6px;background:#fff;overflow:hidden;border-radius:7px}
+.set-photo{display:block;width:100%;height:82px;object-fit:contain;min-width:0}
+.plan-card .set-photos{padding:5px;margin-bottom:12px;border:1px solid #e5e1d6}
+.plan-row{grid-template-columns:minmax(0,1fr) 42px}
+.official-product #preview-images{padding:16px 10px;margin-top:37px;min-height:0}
+.food-photo #preview-images .set-photo{position:static;height:clamp(68px,9vw,140px);width:100%;object-fit:contain}
+.shop-choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.shop-section{display:block}.shop-section .shop-choices{margin-top:14px}
+.shop-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:10px;min-height:64px;min-width:0;padding:6px;line-height:1.3;white-space:normal}
+.shop-choice-logo{display:block;width:clamp(72px,8vw,100px);max-width:100%;height:26px;object-fit:contain;padding:3px 5px;border-radius:4px;background:white}
+#community-shop{margin:15px 0}
+@media(max-width:680px){
+ .feature .food-photo{order:-1}
+ .food-photo.official-product{height:auto;min-height:0}
+ .official-product #preview-images{margin-top:28px;padding:4px 6px}
+ .food-photo #preview-images .set-photo{height:68px}
+ .choices-links{gap:16px}
+ .plan-card{display:flex;gap:0}
+ .plan-card .set-photos{margin-bottom:6px}
+ .plan-card .set-photo{height:58px}
+ .plan-products{margin:4px 0 0}.plan-row{grid-template-columns:minmax(0,1fr) 42px;min-height:22px;padding:2px 0}
+ .plan-card .plan-title{align-self:stretch;margin:.25rem 0}
+ .shop-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .shop-choice-logo{width:76px;height:24px}
+}
