@@ -6,6 +6,7 @@
   const bands = ["18–29歳","30代","40代","50代","60歳以上"];
   const eventNames = {bought:"買った",ate:"食べた"};
   let event = "bought", stats = null, loadSerial = 0, pending = false;
+  let eventChosen = false;
   let reportContext = "", receipts = [];
   try {
     const saved = JSON.parse(localStorage.getItem(receiptKey));
@@ -49,6 +50,7 @@
       if(result.saved)receipts.push({day:result.day,meal,kind});
       try{localStorage.setItem(receiptKey,JSON.stringify(receipts));}catch{}
       if(selectedSet()?.reportId===meal)$("report-status").textContent=result.saved?"「"+eventNames[kind]+"」の記録を受け付けました。今日中は取り消せます。":"この記録を取り消しました。";
+      if(result.saved){event=kind;eventChosen=true;}
       stats=null;
       if(section==="community")loadStats();
     }catch(error){
@@ -67,7 +69,7 @@
   buildShopChoices($("community-shop"),"すべてのお店",id=>{selectedShop=id;renderStats();});
   markShopChoice($("community-shop"),selectedShop);
   for(const btn of document.querySelectorAll("[data-event]")){
-    btn.onclick=()=>{event=btn.dataset.event;renderStats();};
+    btn.onclick=()=>{event=btn.dataset.event;eventChosen=true;renderStats();};
   }
   function groupLine(row,withGroup){
     const meal=reportSets.get(row.meal),products=meal.products,li=node("li","rank-row");
@@ -99,11 +101,11 @@
       for(const row of cohorts)counts.set(row.meal,(counts.get(row.meal)||0)+row.n);
       ranking=Array.from(counts,([meal,n])=>({meal,n})).sort((a,b)=>b.n-a.n);
     }
-    $("community-state").textContent=ranking.length?stats.from+" 〜 "+stats.to+" の集計":"この条件で公開できる記録はまだありません。";
+    $("community-state").textContent=ranking.length?stats.from+" 〜 "+stats.to+" の集計":"この条件の記録はまだありません。";
     if(ranking.length)$("ranking").append(list(ranking,false));
     $("cohorts").append(node("h2","","年代・性別ごとの記録"));
     if(cohorts.length)$("cohorts").append(list(cohorts,true));
-    else $("cohorts").append(node("p","community-empty","同じ年代・性別・セット・行動で3台以上の記録が集まると、ここに表示されます。"));
+    else $("cohorts").append(node("p","community-empty","該当する記録が届くと、ここに年代・性別ごとの件数が表示されます。"));
   }
   async function loadStats(){
     const serial=++loadSerial;stats=null;renderStats();$("community-state").textContent="記録を読み込み中…";
@@ -113,6 +115,10 @@
       const data=await response.json();
       if(!Array.isArray(data.overall)||!Array.isArray(data.cohorts))throw new Error();
       if(serial!==loadSerial)return;
+      if(!eventChosen){
+        const hasReports=kind=>data.overall.some(row=>row.kind===kind && reportSets.has(row.meal));
+        event=!hasReports("bought") && hasReports("ate") ? "ate" : "bought";
+      }
       stats=data;renderStats();
     }catch{
       if(serial===loadSerial)$("community-state").textContent="集計を取得できませんでした。「再読み込み」で再度確認できます。";

@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#faf8f2"><meta name="description" content="いつもの5店でそろう、今日の一食。性別と年齢を入れると日替わりの献立と買い物メモが届きます。">
 <title>まかない日和｜今日の献立</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=5">
-<script defer src="./meals.js?v=5"></script><script defer src="./plans.js?v=5"></script><script defer src="./app.js?v=5"></script><script defer src="./community.js?v=5"></script>
+<script defer src="./meals.js?v=5"></script><script defer src="./plans.js?v=5"></script><script defer src="./app.js?v=6"></script><script defer src="./community.js?v=6"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -49,7 +49,7 @@
 <p class="lead">ほかの人は、どのお店で何を選んだ？ 直近30日間に寄せられた利用者自身の記録です。</p>
 <div class="community-toolbar"><div class="chips" role="group" aria-label="記録の種類"><button class="chip" data-event="bought" aria-pressed="true">買ったもの</button><button class="chip" data-event="ate" aria-pressed="false">食べたもの</button></div>
 <div class="community-selects"><label>年代<select id="community-age"></select></label><label>性別<select id="community-sex"></select></label></div></div><div id="community-shop" class="shop-choices" role="group" aria-label="お店で絞り込む"></div>
-<p class="micro">同じセットに3台以上の端末から記録が集まると表示します。件数は自己申告の回数です。</p>
+<p class="micro">「買った」「食べた」の記録は1件から、セット別・年代別・性別別に表示されます。件数は自己申告の回数です。</p>
 <div class="community-topline"><h2 id="ranking-title">よく買われたセット</h2><button id="community-reload" class="text-button">再読み込み</button></div>
 <p id="community-state" role="status"></p><div id="ranking"></div><div id="cohorts"></div></section>
 <section id="saved" hidden><p class="date"><svg aria-hidden="true"><use href="#bookmark"/></svg>まかない日和</p><h1 tabindex="-1" id="saved-title">お気に入りの献立</h1><p class="lead" id="saved-intro"></p><div id="favorites"></div></section>

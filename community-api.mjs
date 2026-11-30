@@ -3,7 +3,7 @@ const origins = new Set(["https://tomo-carrer-lab.github.io", "https://makanai-b
 const bands = new Set(["18–29歳","30代","40代","50代","60歳以上"]);
 const genders = new Set(["f","m","x"]);
 const kinds = new Set(["bought","ate"]);
-const minDevices = 3;
+const minDevices = 1;
 const japanDay = date => new Date(date.valueOf() + 9 * 3600000).toISOString().slice(0,10);
 
 function reply(data, status, origin) {

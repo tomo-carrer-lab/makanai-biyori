@@ -216,7 +216,7 @@ function renderShopping(set){
   $("size-note").textContent=full?"6品になりました（上限）":set.size+"品 ／ 最大6品";
   $("how-to").textContent=set.how;$("amount-note").textContent=serving.note;
   document.querySelector(".amount-details").hidden=!rice;
-  $("share-disclosure").textContent="任意で、"+ageBand(state.profile.age)+"・"+sexLabels[state.profile.sex]+"として、表示中の"+set.size+"品の組み合わせを集計に加えます。";
+  $("share-disclosure").textContent="任意で、"+ageBand(state.profile.age)+"・"+sexLabels[state.profile.sex]+"として、表示中の"+set.size+"品の組み合わせを記録できます。「買った」「食べた」を押すと、この年代・性別とセットが「みんなの食卓」に1件から表示されます。";
   if(window.refreshReportControls)window.refreshReportControls();
 }
 function changeSize(delta){
