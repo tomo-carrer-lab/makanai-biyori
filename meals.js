@@ -293,6 +293,14 @@ const CATALOG = [
           "yogurt"
         ]
       }
+    ],
+    "extraPool": [
+      "greens",
+      "shabu",
+      "chickenSalad",
+      "egg",
+      "fruit",
+      "yogurt"
     ]
   },
   {
@@ -428,6 +436,20 @@ const CATALOG = [
           "url": "https://www.family.co.jp/content/dam/family/goods_images/famimaru/logo_famimaru.svg",
           "local": "family-famimaru.svg"
         }
+      },
+      "boiled_egg": {
+        "name": "半熟ゆでたまご　1個入",
+        "aisle": "冷蔵たまご売り場・1個",
+        "kind": "卵のおかず",
+        "source": "https://www.family.co.jp/goods/chilleddaily/2540214.html",
+        "image": "https://www.family.co.jp/content/dam/family/goods/2540214.jpg",
+        "local": "family-boiled-egg.webp",
+        "evidenceLabel": "ファミリーマート公式・関東",
+        "brandName": "ファミマル",
+        "brandLogo": {
+          "url": "https://www.family.co.jp/content/dam/family/goods_images/famimaru/logo_famimaru.svg",
+          "local": "family-famimaru.svg"
+        }
       }
     },
     "meals": [
@@ -507,6 +529,14 @@ const CATALOG = [
           "egg"
         ]
       }
+    ],
+    "extraPool": [
+      "shabu",
+      "egg",
+      "choregi",
+      "banana",
+      "yogurt",
+      "boiled_egg"
     ]
   },
   {
@@ -623,6 +653,15 @@ const CATALOG = [
         "source": "https://www.lawson.co.jp/recommend/original/detail/1532642_1996.html",
         "image": "https://www.lawson.co.jp/recommend/original/detail/img/l817758_1.png",
         "local": "lawson-drink-yogurt.webp",
+        "evidenceLabel": "ローソン公式の商品情報"
+      },
+      "egg": {
+        "name": "からむきゆでたまご",
+        "aisle": "冷蔵惣菜・1個",
+        "kind": "副菜",
+        "source": "https://www.lawson.co.jp/recommend/original/detail/1485814_1996.html",
+        "image": "https://www.lawson.co.jp/recommend/original/detail/img/l752582_2.png",
+        "local": "lawson-peeled-egg.webp",
         "evidenceLabel": "ローソン公式の商品情報"
       }
     },
@@ -760,6 +799,14 @@ const CATALOG = [
           "aji"
         ]
       }
+    ],
+    "extraPool": [
+      "cabbage",
+      "aji",
+      "nanban",
+      "apple",
+      "yogurt",
+      "egg"
     ]
   },
   {
@@ -895,6 +942,21 @@ const CATALOG = [
           "url": "https://ok-corporation.jp/themes/base/images/logo.svg",
           "local": "ok-logo.svg"
         }
+      },
+      "cheese": {
+        "name": "雪印北海道100 さけるチーズ プレーン",
+        "aisle": "チーズ売り場・2本入りのうち1本（25g）",
+        "kind": "乳製品",
+        "source": "https://ok-corporation.jp/media-download/1766/e8492fdc8b76117e/PDF/",
+        "image": "https://www.meg-snow.com/products/img-p/1242_ln1.png?636",
+        "local": "ok-sakeru.webp",
+        "evidenceLabel": "オーケー公式商品情報紙 11/23号",
+        "brandName": "雪印メグミルク",
+        "brandLogo": {
+          "url": "https://www.meg-snow.com/assets/images/common/logo_slogan.svg",
+          "local": "ok-snow.svg"
+        },
+        "manufacturerSource": "https://www.meg-snow.com/products/detail.php?p=sakerucheese"
       }
     },
     "meals": [
@@ -993,6 +1055,14 @@ const CATALOG = [
           "daikon"
         ]
       }
+    ],
+    "extraPool": [
+      "salad",
+      "ham",
+      "daikon",
+      "wase",
+      "prune",
+      "cheese"
     ]
   },
   {
@@ -1200,6 +1270,14 @@ const CATALOG = [
           "hakuto"
         ]
       }
+    ],
+    "extraPool": [
+      "leaf",
+      "tofu",
+      "egg",
+      "hakuto",
+      "jersey",
+      "tomato"
     ]
   }
 ];

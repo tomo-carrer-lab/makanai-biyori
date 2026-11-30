@@ -9,7 +9,7 @@ const dayFormat = new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"n
 const dayKey = () => dayFormat.format(new Date());
 const validProfile = p => p && Object.hasOwn(sexLabels,p.sex) && Number.isInteger(p.age) && p.age>=18 && p.age<=120;
 function restore() {
-  const s = {catalog:3,includeHeat:false,profile:null,shop:"any",day:"",choice:null,plans:[],seen:[],history:[],favorites:[],drafts:{}};
+  const s = {catalog:4,includeHeat:false,profile:null,shop:"any",day:"",choice:null,plans:[],seen:[],history:[],favorites:[],drafts:{}};
   try {
     const p = JSON.parse(localStorage.getItem(KEY));
     if (!p || typeof p!=="object") return s;
@@ -25,7 +25,7 @@ function restore() {
     const existing = value => [...new Set((Array.isArray(value)?value:[]).map(migrate).filter(Boolean))];
     s.favorites=existing(p.favorites).map(id=>{
       const set=reportSets.get(id);
-      return set.size<MIN_ITEMS?reportId(set,MIN_ITEMS):id;
+      return set.size<MIN_ITEMS?reportId(set,[]):id;
     });
     s.history=existing(p.history).filter(id=>byId.has(id));
     s.seen=existing(p.seen).filter(id=>byId.has(id));
@@ -33,14 +33,23 @@ function restore() {
     s.plans=existing(p.plans).filter(id=>available.has(id)).slice(0,PLAN_COUNT);
     const choice=migrate(typeof p.choice==="string"?p.choice:p.choice?.id);
     s.choice=available.has(choice)?choice:null;
-    for (const [id,d] of Object.entries(p.catalog===3 && p.drafts || {})) {
-      if (!byId.has(id) || !Number.isInteger(d?.size) || d.size<MIN_ITEMS || d.size>MAX_ITEMS) continue;
-      const keys=byId.get(id).slots.slice(0,d.size);
-      s.drafts[id]={size:d.size,checks:keys.filter(k=>Array.isArray(d.checks) && d.checks.includes(k))};
+    for (const [id,d] of Object.entries(p.drafts || {})) {
+      const meal=byId.get(id);
+      if (!meal || !d) continue;
+      let chosen=[];
+      if (p.catalog===4 && Array.isArray(d.chosen)) {
+        chosen=[...new Set(d.chosen.filter(key=>meal.extras.includes(key)))].slice(0,MAX_ITEMS-MIN_ITEMS);
+      } else if (p.catalog===3 && Number.isInteger(d.size)) {
+        chosen=meal.legacySlots.slice(MIN_ITEMS,Math.min(MAX_ITEMS,d.size));
+      }
+      const keys=[...meal.base,...chosen];
+      const checks=keys.filter(key=>Array.isArray(d.checks) && d.checks.includes(key));
+      // The previous queue is used only to avoid repeating it on this visit.
+      s.drafts[id]={chosen,checks,queue:Array.isArray(d.queue)?d.queue:[]};
     }
     if (p.catalog===2 && s.choice && Array.isArray(p.checks)) {
       const meal=byId.get(s.choice);
-      s.drafts[s.choice]={size:MIN_ITEMS,checks:meal.items.filter((_,i)=>p.checks.includes(i))};
+      s.drafts[s.choice]={chosen:[],queue:[],checks:meal.items.filter((_,i)=>p.checks.includes(i))};
     }
   } catch {}
   return s;
@@ -49,10 +58,22 @@ let state=restore(), editing=false, section=location.hash==="#community"?"commun
 function nudge(message){$("status").textContent=message;}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{nudge("ブラウザに保存できません。開いている間は使えます。");}}
 function draft(id) {
-  return state.drafts[id] ||= {size:MIN_ITEMS,checks:[]};
+  if (!state.drafts[id]) {
+    const d={chosen:[],checks:[],queue:[]};
+    shuffleRemaining(byId.get(id),d);
+    state.drafts[id]=d;
+    persist();
+  }
+  return state.drafts[id];
+}
+function reshuffleDrafts() {
+  for (const [id,d] of Object.entries(state.drafts)) shuffleRemaining(byId.get(id),d);
+  persist();
 }
 function selectedSet(id=state.choice) {
-  return id ? reportSets.get(reportId(byId.get(id),draft(id).size)) : null;
+  if (!id) return null;
+  const meal=byId.get(id), chosen=draft(id).chosen;
+  return makeSet(meal,[...meal.base,...chosen],reportId(meal,chosen));
 }
 function updateDay(){
   const today=dayKey();
@@ -149,6 +170,11 @@ function renderShopping(set){
   syncChecked();
   const full=set.size===MAX_ITEMS;
   $("add-item").disabled=full;$("undo-item").hidden=set.size===MIN_ITEMS;
+  $("next-extra").hidden=full;
+  if(!full){
+    const nextKey=draft(set.id).queue[0];
+    $("next-product").textContent=shopsById.get(shop).products[nextKey].name;
+  }
   $("size-note").textContent=full?"6品になりました（上限）":set.size+"品 ／ 最大6品";
   $("how-to").textContent=set.how;$("amount-note").textContent=serving.note;
   document.querySelector(".amount-details").hidden=!rice;
@@ -156,15 +182,27 @@ function renderShopping(set){
   if(window.refreshReportControls)window.refreshReportControls();
 }
 function changeSize(delta){
-  const d=draft(state.choice),next=d.size+delta;
+  const meal=byId.get(state.choice),d=draft(state.choice);
+  const next=MIN_ITEMS+d.chosen.length+delta;
   if(next<MIN_ITEMS || next>MAX_ITEMS)return;
-  const meal=byId.get(state.choice),key=meal.slots[delta>0?d.size:next];
-  d.size=next;d.checks=d.checks.filter(k=>meal.slots.slice(0,next).includes(k));
+  let key;
+  if(delta>0){
+    key=d.queue.shift();d.chosen.push(key);
+  }else{
+    key=d.chosen.pop();d.queue.push(key);
+    d.checks=d.checks.filter(k=>k!==key);
+  }
   persist();render();
   if(next===MAX_ITEMS)$("undo-item").focus({preventScroll:true});
   if(next===MIN_ITEMS)$("add-item").focus({preventScroll:true});
   nudge(shopsById.get(meal.shop).products[key].name+(delta>0?"を追加しました。":"を戻しました。")+next+"品です。");
 }
+$("shuffle-item").onclick=()=>{
+  const d=draft(state.choice);
+  shuffleRemaining(byId.get(state.choice),d);
+  persist();renderShopping(selectedSet());
+  nudge("次の1品は「"+$("next-product").textContent+"」です。");
+};
 $("add-item").onclick=()=>changeSize(1);
 $("undo-item").onclick=()=>changeSize(-1);
 function render(){
@@ -212,7 +250,9 @@ function renderFavorites(){
     use.onclick=()=>{
       if(set.prep==="heat")state.includeHeat=true;
       if(state.shop!=="any" && state.shop!==set.shop)state.shop=set.shop;
-      const d=draft(set.id);d.size=set.size;d.checks=d.checks.filter(k=>set.keys.includes(k));
+      const d=draft(set.id);
+      d.chosen=set.keys.slice(MIN_ITEMS);d.checks=d.checks.filter(k=>set.keys.includes(k));
+      shuffleRemaining(byId.get(set.id),d);
       if(state.profile)suggest(state,set.id);
       editing=false;persist();openToday();if(state.profile)$("dish-title").focus();
     };
@@ -230,7 +270,7 @@ $("profile").onsubmit=e=>{
 };
 $("edit-profile").onclick=()=>{editing=true;$("sex").value=state.profile.sex;$("age").value=state.profile.age;render();$("sex").focus();};
 $("save-meal").onclick=()=>toggleFavorite(selectedSet().reportId);
-$("reroll").onclick=()=>{suggest(state);persist();render();nudge("次の3候補を表示しました。");};
+$("reroll").onclick=()=>{suggest(state);reshuffleDrafts();render();nudge("次の3候補を表示しました。");};
 $("nav-saved").onclick=()=>{history.replaceState(null,"",location.pathname+location.search+"#saved");section="saved";render();$("saved-title").focus({preventScroll:true});window.scrollTo(0,0);};
 $("nav-today").onclick=openToday;$("home").onclick=e=>{e.preventDefault();openToday();};
 $("include-heat").onchange=()=>{
@@ -240,7 +280,11 @@ $("include-heat").onchange=()=>{
 };
 function refreshDay(){if(updateDay())render();}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshDay();});
-window.addEventListener("pageshow",refreshDay);setInterval(refreshDay,60000);
+window.addEventListener("pageshow",e=>{
+  if(e.persisted){updateDay();reshuffleDrafts();render();}
+  else refreshDay();
+});setInterval(refreshDay,60000);
 updateDay();
+reshuffleDrafts();
 if(state.profile && (state.plans.length!==PLAN_COUNT || !state.plans.includes(state.choice))){suggest(state,state.choice);persist();}
 render();

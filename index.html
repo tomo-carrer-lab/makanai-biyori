@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf8f2"><meta name="description" content="いつもの5店でそろう、今日の一食。性別と年齢を入れると日替わりの献立と買い物メモが届きます。">
 <title>まかない日和｜今日の献立</title>
-<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=3">
-<script defer src="./meals.js?v=3"></script><script defer src="./plans.js?v=3"></script><script defer src="./app.js?v=3"></script><script defer src="./community.js?v=3"></script>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=4">
+<script defer src="./meals.js?v=4"></script><script defer src="./plans.js?v=4"></script><script defer src="./app.js?v=4"></script><script defer src="./community.js?v=4"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -37,6 +37,7 @@
 <div class="memo-head"><div><p id="list-store" class="overline"></p><h2 id="dish-title" tabindex="-1"></h2></div><button id="save-meal" class="secondary" aria-pressed="false"><svg aria-hidden="true"><use href="#bookmark"/></svg><span>お気に入り</span></button></div>
 <p id="dish-desc" class="lead"></p><p id="profile-line" class="portion"></p>
 <div class="shopping-head"><h3 id="shopping-title">買い物メモ</h3><span id="checked-count"></span></div><ul id="items"></ul>
+<div class="extra-preview" id="next-extra"><div><span>次に追加する商品</span><strong id="next-product"></strong></div><button id="shuffle-item" class="text-button" type="button"><svg aria-hidden="true"><use href="#swap"/></svg>次の1品を変える</button></div>
 <div class="add-item-bar"><div class="add-controls"><button id="add-item" class="primary" type="button">＋ 1品追加</button><button id="undo-item" class="text-button" type="button" hidden>追加した1品を戻す</button></div><span id="size-note"></span></div>
 <p id="how-to" class="how"></p><div class="reference-row">掲載確認日 2026年11月30日 · 品ぞろえと在庫は店舗・時期により変わります。</div>
 <section class="report-box" aria-labelledby="report-title"><div><h3 id="report-title">このセットを記録する</h3><p id="share-disclosure"></p></div><div class="report-actions"><button type="button" id="report-bought" class="secondary">このセットを買った</button><button type="button" id="report-ate" class="secondary">このセットを食べた</button></div><p role="status" id="report-status"></p></section>

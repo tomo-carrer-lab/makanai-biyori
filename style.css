@@ -88,3 +88,7 @@
  .memo-head{align-items:start}.memo-head .secondary{min-height:38px;padding:6px 9px;font-size:.83rem}
  #plan-section{margin:14px 0 20px}.add-controls{gap:7px}.add-item-bar{gap:6px}
 }
+
+.extra-preview{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;margin-top:14px;padding:12px 14px;background:#eef0e5;border-radius:8px}
+.extra-preview span,.extra-preview strong{display:block}.extra-preview span{font-size:.82rem;color:var(--muted)}.extra-preview strong{font-size:1rem;overflow-wrap:anywhere}
+.extra-preview .text-button{min-height:40px;color:#344f36}
